@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
   const baseUrl = SITE.url.replace(/\/+$/, '');
 
   const urls = PAGES.map(({ path, changefreq, priority }) => {
-    const loc = path === '/' ? `${baseUrl}/` : `${baseUrl}${path}`;
+    const loc = path === '/' ? `${baseUrl}/` : `${baseUrl}${path}/`;
     return [
       '  <url>',
       `    <loc>${loc}</loc>`,

@@ -11,11 +11,11 @@ export const SITE = {
 
 export const NAV_ITEMS = [
   { href: '/', label: 'Beranda' },
-  { href: '/layanan', label: 'Layanan' },
-  { href: '/alur-kerja', label: 'Alur Kerja' },
-  { href: '/paket', label: 'Paket' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/kontak', label: 'Kontak' },
+  { href: '/layanan/', label: 'Layanan' },
+  { href: '/alur-kerja/', label: 'Alur Kerja' },
+  { href: '/paket/', label: 'Paket' },
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/kontak/', label: 'Kontak' },
 ] as const;
 
 export function normalizePath(path: string): string {

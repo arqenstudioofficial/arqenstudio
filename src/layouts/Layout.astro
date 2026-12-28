@@ -26,7 +26,7 @@ const {
 const currentPath = Astro.url.pathname;
 const normalizedPath = normalizePath(currentPath);
 const baseUrl = SITE.url.replace(/\/+$/, '');
-const canonicalUrl = normalizedPath === '/' ? `${baseUrl}/` : `${baseUrl}${normalizedPath}`;
+const canonicalUrl = normalizedPath === '/' ? `${baseUrl}/` : `${baseUrl}${normalizedPath}/`;
 const ogImageUrl = `${baseUrl}/og-image.svg`;
 
 const baseSchemas: Record<string, unknown>[] = [
