@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#ECFEFF" />
+  <rect x="44" y="34" width="712" height="432" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="44" y="34" width="712" height="42" rx="18" fill="#F8FAFC" />
+  <rect x="44" y="58" width="712" height="18" fill="#F8FAFC" />
+  <circle cx="72" cy="55" r="5" fill="#FB7185" />
+  <circle cx="90" cy="55" r="5" fill="#FBBF24" />
+  <circle cx="108" cy="55" r="5" fill="#34D399" />
+
+  <text x="76" y="114" fill="#0F172A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Sora<tspan fill="#0891B2">Dental</tspan></text>
+  <rect x="596" y="94" width="128" height="30" rx="8" fill="#0891B2" />
+  <text x="614" y="113" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Buat Janji WA</text>
+
+  <!-- Hero -->
+  <rect x="76" y="142" width="388" height="152" rx="16" fill="#F0FDFA" stroke="#99F6E4" />
+  <text x="102" y="178" fill="#0E7490" font-family="monospace" font-size="11" font-weight="700">KLINIK GIGI KELUARGA</text>
+  <text x="102" y="212" fill="#0F172A" font-family="system-ui, sans-serif" font-size="23" font-weight="800">Perawatan gigi nyaman</text>
+  <text x="102" y="240" fill="#0F172A" font-family="system-ui, sans-serif" font-size="23" font-weight="800">dengan jadwal transparan.</text>
+  <rect x="102" y="256" width="122" height="24" rx="6" fill="#0F172A" />
+  <text x="116" y="272" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Lihat Jadwal Dokter</text>
+
+  <!-- Schedule Card -->
+  <rect x="484" y="142" width="240" height="152" rx="16" fill="#0F172A" />
+  <text x="508" y="176" fill="#67E8F9" font-family="monospace" font-size="11">JADWAL PRAKTIK</text>
+  <text x="508" y="210" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Senin – Sabtu</text>
+  <text x="508" y="232" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">09.00 – 20.00 WIB</text>
+  <rect x="508" y="252" width="192" height="24" rx="6" fill="#1E293B" />
+  <text x="524" y="268" fill="#5EEAD4" font-family="monospace" font-size="10">Reservasi Online Aktif</text>
+
+  <!-- 3 Service Mini Cards -->
+  <rect x="76" y="314" width="204" height="118" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="96" y="352" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Scaling &amp; Cek Rutin</text>
+  <text x="96" y="376" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Pembersihan karang gigi</text>
+  <text x="96" y="394" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">dan konsultasi berkala.</text>
+
+  <rect x="298" y="314" width="204" height="118" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="318" y="352" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Ortodonti &amp; Behel</text>
+  <text x="318" y="376" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Perapian susunan gigi</text>
+  <text x="318" y="394" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">dengan kontrol rutin.</text>
+
+  <rect x="520" y="314" width="204" height="118" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="540" y="352" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Estetika Gigi</text>
+  <text x="540" y="376" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Bleaching &amp; restorasi</text>
+  <text x="540" y="394" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">warna alami gigi.</text>
+</svg>

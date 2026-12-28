@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#EEF2F6" />
+  <rect x="44" y="34" width="712" height="432" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="44" y="34" width="712" height="42" rx="18" fill="#F1F5F9" />
+  <rect x="44" y="58" width="712" height="18" fill="#F1F5F9" />
+  <circle cx="72" cy="55" r="5" fill="#FB7185" />
+  <circle cx="90" cy="55" r="5" fill="#FBBF24" />
+  <circle cx="108" cy="55" r="5" fill="#34D399" />
+  <rect x="290" y="45" width="220" height="20" rx="6" fill="#FFFFFF" stroke="#E2E8F0" />
+  <text x="330" y="59" fill="#475569" font-family="monospace" font-size="11">karsa-arch.demo.id</text>
+
+  <!-- Header -->
+  <text x="76" y="114" fill="#0F172A" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="2">KARSA ARCH</text>
+  <rect x="612" y="96" width="112" height="24" rx="6" fill="#F1F5F9" />
+  <text x="625" y="112" fill="#334155" font-family="monospace" font-size="10">Studio Arsitektur</text>
+
+  <!-- Editorial Intro -->
+  <text x="76" y="156" fill="#2563EB" font-family="monospace" font-size="11" font-weight="700">PROFIL PERUSAHAAN</text>
+  <text x="76" y="190" fill="#0F172A" font-family="system-ui, sans-serif" font-size="24" font-weight="800">Merancang ruang tropis yang</text>
+  <text x="76" y="218" fill="#0F172A" font-family="system-ui, sans-serif" font-size="24" font-weight="800">fungsional dan tahan waktu.</text>
+
+  <!-- Filter Pills -->
+  <rect x="76" y="242" width="74" height="28" rx="8" fill="#0F172A" />
+  <text x="95" y="260" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Semua</text>
+  <rect x="160" y="242" width="74" height="28" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="179" y="260" fill="#334155" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Hunian</text>
+  <rect x="244" y="242" width="90" height="28" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="261" y="260" fill="#334155" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Komersial</text>
+
+  <!-- Project Cards -->
+  <rect x="76" y="288" width="312" height="148" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect x="92" y="304" width="280" height="74" rx="10" fill="#1E293B" />
+  <rect x="112" y="324" width="90" height="54" fill="#334155" />
+  <rect x="212" y="338" width="140" height="40" fill="#475569" />
+  <text x="92" y="402" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Rumah Courtyard Timur</text>
+  <text x="92" y="421" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Hunian • 240 m²</text>
+
+  <rect x="412" y="288" width="312" height="148" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect x="428" y="304" width="280" height="74" rx="10" fill="#1D4ED8" />
+  <rect x="448" y="320" width="120" height="58" fill="#2563EB" />
+  <rect x="578" y="332" width="110" height="46" fill="#0F172A" fill-opacity="0.45" />
+  <text x="428" y="402" fill="#0F172A" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Ruang Kerja Sentral</text>
+  <text x="428" y="421" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Komersial • 480 m²</text>
+</svg>

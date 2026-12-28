@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F1F5F9" />
+  <rect x="44" y="34" width="712" height="432" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="44" y="34" width="712" height="42" rx="18" fill="#F8FAFC" />
+  <rect x="44" y="58" width="712" height="18" fill="#F8FAFC" />
+  <circle cx="72" cy="55" r="5" fill="#FB7185" />
+  <circle cx="90" cy="55" r="5" fill="#FBBF24" />
+  <circle cx="108" cy="55" r="5" fill="#34D399" />
+
+  <text x="76" y="114" fill="#0F172A" font-family="system-ui, sans-serif" font-size="17" font-weight="800">GudangKita <tspan fill="#2563EB">Inventory</tspan></text>
+  <rect x="598" y="94" width="126" height="30" rx="8" fill="#2563EB" />
+  <text x="615" y="113" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">+ Catat Mutasi</text>
+
+  <!-- Summary Tiles -->
+  <rect x="76" y="140" width="204" height="74" rx="12" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="96" y="166" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Status Gudang</text>
+  <text x="96" y="196" fill="#0F172A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Tersinkron</text>
+
+  <rect x="298" y="140" width="204" height="74" rx="12" fill="#FEF3C7" stroke="#FDE68A" />
+  <text x="318" y="166" fill="#92400E" font-family="system-ui, sans-serif" font-size="11">Peringatan Stok</text>
+  <text x="318" y="196" fill="#92400E" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Perlu Restock</text>
+
+  <rect x="520" y="140" width="204" height="74" rx="12" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="540" y="166" fill="#1E40AF" font-family="system-ui, sans-serif" font-size="11">Laporan</text>
+  <text x="540" y="196" fill="#1D4ED8" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Ekspor CSV</text>
+
+  <!-- Table Mockup -->
+  <rect x="76" y="232" width="648" height="204" rx="12" fill="#FFFFFF" stroke="#E2E8F0" />
+  <rect x="76" y="232" width="648" height="38" rx="12" fill="#F8FAFC" />
+  <text x="98" y="256" fill="#475569" font-family="monospace" font-size="11" font-weight="700">KODE SKU</text>
+  <text x="230" y="256" fill="#475569" font-family="monospace" font-size="11" font-weight="700">NAMA ITEM</text>
+  <text x="480" y="256" fill="#475569" font-family="monospace" font-size="11" font-weight="700">KATEGORI</text>
+  <text x="624" y="256" fill="#475569" font-family="monospace" font-size="11" font-weight="700">STATUS</text>
+
+  <line x1="76" y1="270" x2="724" y2="270" stroke="#E2E8F0" />
+  <text x="98" y="302" fill="#64748B" font-family="monospace" font-size="12">SKU-101</text>
+  <text x="230" y="302" fill="#0F172A" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Kemasan Box Kraft 20cm</text>
+  <text x="480" y="302" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Packaging</text>
+  <rect x="620" y="286" width="76" height="22" rx="11" fill="#DCFCE7" />
+  <text x="640" y="301" fill="#166534" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Aman</text>
+
+  <line x1="76" y1="324" x2="724" y2="324" stroke="#F1F5F9" />
+  <text x="98" y="356" fill="#64748B" font-family="monospace" font-size="12">SKU-104</text>
+  <text x="230" y="356" fill="#0F172A" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Label Thermal 100x150</text>
+  <text x="480" y="356" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Logistik</text>
+  <rect x="620" y="340" width="76" height="22" rx="11" fill="#FEF3C7" />
+  <text x="633" y="355" fill="#92400E" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Menipis</text>
+
+  <line x1="76" y1="378" x2="724" y2="378" stroke="#F1F5F9" />
+  <text x="98" y="410" fill="#64748B" font-family="monospace" font-size="12">SKU-109</text>
+  <text x="230" y="410" fill="#0F172A" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Lakban Bening 48mm</text>
+  <text x="480" y="410" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Logistik</text>
+  <rect x="620" y="394" width="76" height="22" rx="11" fill="#DCFCE7" />
+  <text x="640" y="409" fill="#166534" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Aman</text>
+</svg>

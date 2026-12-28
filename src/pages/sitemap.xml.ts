@@ -10,8 +10,8 @@ interface SitemapEntry {
 const PAGES: SitemapEntry[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/layanan', changefreq: 'monthly', priority: '0.9' },
+  { path: '/portfolio', changefreq: 'weekly', priority: '0.9' },
   { path: '/paket', changefreq: 'weekly', priority: '0.9' },
-  { path: '/alur-kerja', changefreq: 'monthly', priority: '0.8' },
   { path: '/faq', changefreq: 'monthly', priority: '0.8' },
   { path: '/kontak', changefreq: 'monthly', priority: '0.9' },
   { path: '/info', changefreq: 'monthly', priority: '0.6' },

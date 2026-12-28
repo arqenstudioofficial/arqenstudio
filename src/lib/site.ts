@@ -12,7 +12,7 @@ export const SITE = {
 export const NAV_ITEMS = [
   { href: '/', label: 'Beranda' },
   { href: '/layanan/', label: 'Layanan' },
-  { href: '/alur-kerja/', label: 'Alur Kerja' },
+  { href: '/portfolio/', label: 'Portfolio' },
   { href: '/paket/', label: 'Paket' },
   { href: '/faq/', label: 'FAQ' },
   { href: '/kontak/', label: 'Kontak' },
