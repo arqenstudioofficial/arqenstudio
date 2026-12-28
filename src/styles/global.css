@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F6F7F9;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-line: #E2E8F0;
+  --color-brand: #2563EB;
+  --color-brand-hover: #1D4ED8;
+  --color-brand-soft: #EFF6FF;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-laptop: 0 24px 60px -15px rgba(15, 23, 42, 0.22);
+  --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 16px 40px -10px rgba(15, 23, 42, 0.24);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Fokus keyboard jelas (WCAG 2.2 AA) */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Pola titik halus untuk kedalaman visual hero */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Transisi panel dummy web & alur kerja yang halus */
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-animate {
+  animation: panelFade 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Animasi popover WhatsApp */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pop-animate {
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Animasi pulse lembut untuk indikator status */
+@keyframes softPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.wa-ping {
+  animation: softPulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Splash Screen minimalis (logo + garis loading tipis ~1.25 detik) */
+html.splash-active {
+  overflow: hidden;
+}
+
+html.splash-done .arqen-splash {
+  display: none !important;
+}
+
+.arqen-splash {
+  transition: opacity 0.35s ease-out;
+}
+
+.arqen-splash.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes splashEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-inner {
+  animation: splashEnter 0.35s ease-out forwards;
+}
+
+.splash-bar {
+  transform-origin: left center;
+  animation: splashProgress 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll reveal halus berbasis data-reveal (progressive enhancement) */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.reveal-ready [data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FAQ chevron rotation & smooth content reveal */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] summary svg.chevron {
+  transform: rotate(180deg);
+}
+
+details[open] .faq-answer {
+  animation: panelFade 0.22s ease-out;
+}
+
+/* Scrollbar tipis khusus di dalam layar laptop */
+.screen-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.screen-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+.screen-scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* Sembunyikan scrollbar horizontal pada tab strip tanpa menghilangkan fungsi scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

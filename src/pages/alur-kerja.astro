@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProcessTabs from '../components/ProcessTabs';
+
+const prepItems = [
+  {
+    title: 'Tujuan Utama Website',
+    desc: 'Gambaran singkat apa yang ingin dicapai pengunjung (misalnya mengisi form konsultasi, menghubungi WhatsApp, atau melihat katalog).',
+  },
+  {
+    title: 'Identitas & Materi Brand',
+    desc: 'Logo, warna utama, profil singkat, atau contoh website yang Anda sukai sebagai referensi arah visual.',
+  },
+  {
+    title: 'Daftar Fitur Prioritas',
+    desc: 'Halaman atau fungsi yang wajib hadir di rilis pertama agar estimasi waktu dan milestone dapat disusun akurat.',
+  },
+] as const;
+---
+
+<Layout
+  title="Alur Kerja — ArqenStudio"
+  description="Tahapan pengerjaan website di ArqenStudio mulai dari pemetaan scope, wireframe & desain UI, development & uji responsif, hingga rilis."
+>
+  <PageHeader
+    breadcrumb="Alur Kerja"
+    eyebrow="02 / Alur Kerja"
+    title="Tahapan pengerjaan yang jelas di setiap milestone."
+    description="Setiap proyek dijalankan secara terstruktur dengan pratinjau di tiap tahap sehingga Anda selalu mengetahui progres pengerjaan."
+  />
+
+  <ProcessTabs client:load showHeader={false} />
+
+  <!-- Persiapan Sebelum Memulai -->
+  <section class="bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl" data-reveal>
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">
+          Persiapan Awal
+        </p>
+        <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Tiga hal sederhana untuk mempercepat tahap diskusi.
+        </h2>
+        <p class="mt-2 text-sm text-muted sm:text-base">
+          Belum punya semua materi? Tidak masalah—kami tetap bisa membantu menyusun strukturnya saat sesi konsultasi.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          prepItems.map((item, idx) => (
+            <div
+              data-reveal
+              data-reveal-delay={idx * 80}
+              class="rounded-2xl border border-line bg-canvas p-6"
+            >
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft font-mono text-xs font-bold text-brand-hover">
+                0{idx + 1}
+              </span>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+        <a
+          href="/kontak"
+          class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+        >
+          <span>Mulai Tahap 01: Diskusi Scope</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+          </svg>
+        </a>
+        <a
+          href="/paket"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
+        >
+          Lihat Pilihan Paket
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

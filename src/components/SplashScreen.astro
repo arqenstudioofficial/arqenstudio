@@ -1,0 +1,85 @@
+---
+---
+
+<div
+  id="arqen-splash"
+  role="status"
+  aria-live="polite"
+  aria-label="Memuat ArqenStudio"
+  transition:persist
+  class="arqen-splash fixed inset-0 z-50 flex flex-col items-center justify-center bg-surface px-6 text-ink"
+>
+  <div class="splash-inner flex flex-col items-center">
+    <div class="flex items-center gap-3">
+      <span
+        class="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white shadow-sm"
+        aria-hidden="true"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+        >
+          <path d="M4 19L12 5L20 19H15.5L12 12.8L8.5 19H4Z" />
+        </svg>
+      </span>
+      <span class="font-display text-2xl font-extrabold tracking-tight text-ink">
+        Arqen<span class="text-brand">Studio</span>
+      </span>
+    </div>
+
+    <div class="mt-5 h-[2px] w-28 overflow-hidden rounded-full bg-line" aria-hidden="true">
+      <div class="splash-bar h-full rounded-full bg-brand"></div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const splash = document.getElementById('arqen-splash');
+    if (!splash) return;
+
+    if (window.__arqenSplashDone) {
+      document.documentElement.classList.add('splash-done');
+      splash.setAttribute('aria-hidden', 'true');
+      splash.hidden = true;
+      return;
+    }
+
+    document.documentElement.classList.add('splash-active');
+    let dismissed = false;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const durationMs = prefersReduced ? 800 : 1250;
+    const leaveMs = prefersReduced ? 100 : 350;
+
+    const dismissSplash = () => {
+      if (dismissed) return;
+      dismissed = true;
+      window.__arqenSplashDone = true;
+
+      splash.classList.add('is-leaving');
+      document.documentElement.classList.remove('splash-active');
+
+      window.setTimeout(() => {
+        document.documentElement.classList.add('splash-done');
+        splash.setAttribute('aria-hidden', 'true');
+        splash.hidden = true;
+      }, leaveMs);
+    };
+
+    const timer = window.setTimeout(dismissSplash, durationMs);
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        window.clearTimeout(timer);
+        dismissSplash();
+        document.removeEventListener('keydown', onKey);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+  })();
+</script>

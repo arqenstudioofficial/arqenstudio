@@ -1,0 +1,88 @@
+---
+interface Props {
+  showHeader?: boolean;
+  extended?: boolean;
+}
+
+const { showHeader = true, extended = false } = Astro.props;
+
+const baseFaqs = [
+  {
+    question: 'Apakah website sudah dipastikan nyaman dibuka lewat HP?',
+    answer:
+      'Ya. Setiap halaman dirancang mobile-responsive sejak tahap tata letak, termasuk ukuran tombol yang mudah disentuh, teks terbaca tanpa zoom paksa, dan tidak ada elemen yang terpotong di layar sempit.',
+  },
+  {
+    question: 'Bagaimana kepemilikan domain, hosting, dan source code?',
+    answer:
+      'Seluruh aset—domain, akun hosting, dan kode sumber—diserahkan sepenuhnya atas nama klien setelah pelunasan. Kami bantu proses pembelian dan pengaturan teknisnya.',
+  },
+  {
+    question: 'Bisakah saya meminta desain dan fitur di luar paket?',
+    answer:
+      'Tentu. Paket di atas hanya sebagai acuan awal. Anda bisa menuliskan kebutuhan spesifik di formulir konsultasi agar kami susun estimasi yang pas.',
+  },
+];
+
+const extraFaqs = [
+  {
+    question: 'Berapa lama estimasi pengerjaan website hingga live?',
+    answer:
+      'Untuk paket Starter (Landing Page) estimasinya sekitar 5–7 hari kerja, sedangkan paket Business (Company Profile) sekitar 2–3 minggu. Untuk Web App Custom, jadwal disepakati berdasarkan milestone setelah tahap pemetaan scope.',
+  },
+  {
+    question: 'Bagaimana mekanisme revisi selama pengerjaan?',
+    answer:
+      'Anda meninjau pratinjau desain sebelum masuk tahap koding, lalu mencoba langsung link staging sebelum rilis. Paket Starter mencakup 2 kali putaran revisi dan paket Business mencakup 3 kali putaran revisi.',
+  },
+  {
+    question: 'Apakah ada panduan atau dukungan setelah website dipublikasikan?',
+    answer:
+      'Ya. Saat serah terima akses, kami menyertakan panduan ringkas pengelolaan konten serta masa garansi perbaikan bug teknis agar website Anda berjalan stabil.',
+  },
+];
+
+const faqs = extended ? [...baseFaqs, ...extraFaqs] : baseFaqs;
+---
+
+<section id="faq" class="border-b border-line bg-canvas py-16 sm:py-24">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    {
+      showHeader && (
+        <div data-reveal>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">04 / FAQ</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink">
+            Pertanyaan yang sering diajukan.
+          </h2>
+        </div>
+      )
+    }
+
+    <div class:list={['space-y-3', showHeader ? 'mt-8' : 'mt-0']} data-reveal data-reveal-delay="80">
+      {
+        faqs.map((item) => (
+          <details class="group rounded-xl border border-line bg-surface transition-colors duration-200 hover:border-slate-300 open:border-brand/40 open:shadow-xs">
+            <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-base font-semibold text-ink">
+              <span>{item.question}</span>
+              <svg
+                class="chevron h-5 w-5 shrink-0 text-muted transition-transform duration-250 group-open:text-brand"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="faq-answer px-5 pb-5">
+              <p class="border-t border-line/70 pt-3 text-sm leading-relaxed text-muted">
+                {item.answer}
+              </p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

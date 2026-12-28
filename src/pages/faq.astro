@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../lib/site';
+
+const waUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Halo ArqenStudio, saya punya beberapa pertanyaan mengenai jasa pembuatan website.'
+)}`;
+---
+
+<Layout
+  title="FAQ — ArqenStudio"
+  description="Jawaban atas pertanyaan yang sering diajukan mengenai responsivitas mobile, kepemilikan domain/hosting/kode, estimasi pengerjaan, dan kustomisasi."
+>
+  <PageHeader
+    breadcrumb="FAQ"
+    eyebrow="04 / FAQ"
+    title="Pertanyaan yang sering diajukan."
+    description="Rangkuman hal teknis dan proses kerja sama yang paling sering ditanyakan sebelum memulai proyek bersama ArqenStudio."
+  />
+
+  <Faq showHeader={false} extended={true} />
+
+  <section class="bg-surface py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div
+        data-reveal
+        class="flex flex-col items-start justify-between gap-5 rounded-2xl border border-line bg-canvas p-6 sm:flex-row sm:items-center sm:p-8"
+      >
+        <div>
+          <h2 class="font-display text-xl font-bold text-ink">
+            Pertanyaan Anda belum terjawab di atas?
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Kirimkan detail kebutuhan Anda melalui formulir kontak atau chat langsung via WhatsApp.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/kontak"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+          >
+            Buka Halaman Kontak
+          </a>
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-emerald-600 hover:text-emerald-700"
+          >
+            Chat WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

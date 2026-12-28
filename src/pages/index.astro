@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroLaptop from '../components/HeroLaptop';
+import Services from '../components/Services.astro';
+import ProcessTabs from '../components/ProcessTabs';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import ContactForm from '../components/ContactForm';
+import { SITE } from '../lib/site';
+---
+
+<Layout
+  title="ArqenStudio — Jasa Pembuatan Website Modern & Interaktif"
+  description="ArqenStudio merancang dan membangun website modern, responsif, dan interaktif untuk landing page, company profile, hingga aplikasi web custom."
+>
+  <HeroLaptop client:load />
+  <Services showDetailLink={true} />
+  <div data-reveal>
+    <ProcessTabs client:visible />
+  </div>
+  <Pricing />
+  <Faq />
+  <div data-reveal>
+    <ContactForm client:visible whatsappNumber={SITE.whatsappNumber} />
+  </div>
+</Layout>

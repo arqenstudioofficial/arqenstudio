@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pricing from '../components/Pricing.astro';
+
+const comparisonRows = [
+  { feature: 'Cakupan Halaman', starter: '1 halaman (hingga 6 seksi)', business: '5–8 halaman lengkap', custom: 'Sesuai arsitektur aplikasi' },
+  { feature: 'Estimasi Waktu', starter: '5–7 hari kerja', business: '2–3 minggu', custom: 'Berbasis milestone' },
+  { feature: 'Panel Admin / CMS', starter: 'Opsional', business: 'Termasuk', custom: 'Custom RBAC & Dashboard' },
+  { feature: 'Setup Domain, SSL & SEO Dasar', starter: 'SEO dasar + WA', business: 'Domain, SSL & analitik dasar', custom: 'Full deployment & dokumentasi' },
+  { feature: 'Putaran Revisi', starter: '2 kali putaran', business: '3 kali putaran', custom: 'Per milestone' },
+] as const;
+---
+
+<Layout
+  title="Paket & Estimasi — ArqenStudio"
+  description="Pilihan paket jasa pembuatan website ArqenStudio: Starter Landing Page, Business Company Profile, dan Custom Web App."
+>
+  <PageHeader
+    breadcrumb="Paket"
+    eyebrow="03 / Paket & Estimasi"
+    title="Pilih titik awal yang sesuai skala kebutuhan Anda."
+    description="Klik salah satu paket di bawah untuk langsung menuju halaman kontak dengan pilihan paket terisi otomatis."
+  />
+
+  <Pricing showHeader={false} />
+
+  <!-- Perbandingan Ringkas -->
+  <section class="bg-canvas py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl" data-reveal>
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">
+          Perbandingan Singkat
+        </p>
+        <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Ringkasan cakupan tiap paket.
+        </h2>
+      </div>
+
+      <div class="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface shadow-card" data-reveal>
+        <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-line bg-canvas/80">
+              <th scope="col" class="px-5 py-4 font-display font-bold text-ink">Aspek</th>
+              <th scope="col" class="px-5 py-4 font-display font-bold text-ink">Starter</th>
+              <th scope="col" class="px-5 py-4 font-display font-bold text-brand-hover">Business</th>
+              <th scope="col" class="px-5 py-4 font-display font-bold text-ink">Custom</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              comparisonRows.map((row) => (
+                <tr class="transition-colors hover:bg-canvas/50">
+                  <th scope="row" class="px-5 py-4 font-medium text-ink">{row.feature}</th>
+                  <td class="px-5 py-4 text-muted">{row.starter}</td>
+                  <td class="px-5 py-4 font-medium text-ink">{row.business}</td>
+                  <td class="px-5 py-4 text-muted">{row.custom}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>

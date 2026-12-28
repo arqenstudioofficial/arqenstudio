@@ -1,0 +1,131 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { SITE } from '../lib/site';
+import SplashScreen from '../components/SplashScreen.astro';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+
+interface Props {
+  title?: string;
+  description?: string;
+  minimal?: boolean;
+}
+
+const {
+  title = 'ArqenStudio — Jasa Pembuatan Website Modern & Interaktif',
+  description = 'ArqenStudio merancang dan membangun website modern, responsif, dan interaktif untuk landing page, company profile, hingga aplikasi web custom.',
+  minimal = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#2563EB" />
+
+    <!-- Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Teknis) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <ClientRouter />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-canvas text-ink font-sans antialiased selection:bg-brand selection:text-white">
+    {!minimal && <SplashScreen />}
+
+    <!-- Skip Link Aksesibilitas -->
+    <a
+      href="#konten-utama"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+    >
+      Langsung ke konten utama
+    </a>
+
+    {!minimal && <Navbar client:load currentPath={currentPath} />}
+
+    <main id="konten-utama" class="flex-1">
+      <slot />
+    </main>
+
+    {!minimal && <Footer />}
+
+    {
+      !minimal && (
+        <div transition:persist>
+          <WhatsAppFloat client:idle phoneNumber={SITE.whatsappNumber} />
+        </div>
+      )
+    }
+
+    <!-- Scroll-reveal halus & penjaga status splash untuk Astro ClientRouter -->
+    <script is:inline>
+      (() => {
+        document.addEventListener('astro:before-swap', (event) => {
+          if (window.__arqenSplashDone) {
+            event.newDocument.documentElement.classList.add('splash-done');
+          }
+        });
+
+        const initReveal = () => {
+          // Pertahankan status splash-done selama perpindahan halaman ClientRouter
+          if (window.__arqenSplashDone) {
+            document.documentElement.classList.add('splash-done');
+          }
+
+          const items = document.querySelectorAll('[data-reveal]');
+          if (!items.length) return;
+
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced || !('IntersectionObserver' in window)) {
+            items.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+            return;
+          }
+
+          document.documentElement.classList.add('reveal-ready');
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const delay = entry.target.getAttribute('data-reveal-delay');
+                  if (delay) {
+                    entry.target.style.transitionDelay = delay + 'ms';
+                  }
+                  entry.target.setAttribute('data-reveal', 'visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+          );
+
+          items.forEach((el) => {
+            if (el.getAttribute('data-reveal') !== 'visible') {
+              observer.observe(el);
+            }
+          });
+        };
+
+        document.addEventListener('astro:page-load', initReveal);
+      })();
+    </script>
+  </body>
+</html>

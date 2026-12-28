@@ -1,0 +1,37 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  breadcrumb: string;
+}
+
+const { eyebrow, title, description, breadcrumb } = Astro.props;
+---
+
+<section class="bg-dot-matrix relative overflow-x-clip border-b border-line py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="mb-5">
+      <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+        <li>
+          <a href="/" class="inline-flex min-h-[36px] items-center transition-colors hover:text-brand">
+            Beranda
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-slate-400">/</li>
+        <li aria-current="page" class="font-semibold text-ink">{breadcrumb}</li>
+      </ol>
+    </nav>
+
+    <div class="max-w-3xl">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">{eyebrow}</p>
+      <h1 class="mt-2 font-display text-3xl font-extrabold leading-[1.14] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+        {title}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+        {description}
+      </p>
+      <slot />
+    </div>
+  </div>
+</section>
