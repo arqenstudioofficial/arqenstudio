@@ -43,7 +43,7 @@ const baseSchemas: Record<string, unknown>[] = [
     '@type': 'ProfessionalService',
     name: SITE.name,
     url: `${baseUrl}/`,
-    logo: `${baseUrl}/favicon.svg`,
+    logo: `${baseUrl}/logo.jpg`,
     image: ogImageUrl,
     description:
       'Jasa perancangan dan pembuatan website modern, responsif, dan interaktif untuk landing page, company profile, hingga aplikasi web custom.',
@@ -73,8 +73,9 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link rel="shortcut icon" href="/logo.jpg" />
+    <link rel="apple-touch-icon" href="/logo.jpg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
