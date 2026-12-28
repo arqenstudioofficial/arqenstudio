@@ -1,5 +1,6 @@
 export const SITE = {
   name: 'ArqenStudio',
+  url: 'https://arqenstudio.web.id',
   email: 'arqenstudioofficial@gmail.com',
   whatsappNumber: '62895322144102',
   whatsappDisplay: '0895322144102',

@@ -7,11 +7,67 @@ import { SITE } from '../lib/site';
 const waUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
   'Halo ArqenStudio, saya punya beberapa pertanyaan mengenai jasa pembuatan website.'
 )}`;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Apakah website sudah dipastikan nyaman dibuka lewat HP?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Ya. Setiap halaman dirancang mobile-responsive sejak tahap tata letak, termasuk ukuran tombol yang mudah disentuh, teks terbaca tanpa zoom paksa, dan tidak ada elemen yang terpotong di layar sempit.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Bagaimana kepemilikan domain, hosting, dan source code?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Seluruh aset—domain, akun hosting, dan kode sumber—diserahkan sepenuhnya atas nama klien setelah pelunasan. Kami bantu proses pembelian dan pengaturan teknisnya.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Bisakah saya meminta desain dan fitur di luar paket?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Tentu. Paket di atas hanya sebagai acuan awal. Anda bisa menuliskan kebutuhan spesifik di formulir konsultasi agar kami susun estimasi yang pas.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Berapa lama estimasi pengerjaan website hingga live?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Untuk paket Starter (Landing Page) estimasinya sekitar 5–7 hari kerja, sedangkan paket Business (Company Profile) sekitar 2–3 minggu. Untuk Web App Custom, jadwal disepakati berdasarkan milestone setelah tahap pemetaan scope.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Bagaimana mekanisme revisi selama pengerjaan?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Anda meninjau pratinjau desain sebelum masuk tahap koding, lalu mencoba langsung link staging sebelum rilis. Paket Starter mencakup 2 kali putaran revisi dan paket Business mencakup 3 kali putaran revisi.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Apakah ada panduan atau dukungan setelah website dipublikasikan?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Ya. Saat serah terima akses, kami menyertakan panduan ringkas pengelolaan konten serta masa garansi perbaikan bug teknis agar website Anda berjalan stabil.',
+      },
+    },
+  ],
+};
 ---
 
 <Layout
-  title="FAQ — ArqenStudio"
-  description="Jawaban atas pertanyaan yang sering diajukan mengenai responsivitas mobile, kepemilikan domain/hosting/kode, estimasi pengerjaan, dan kustomisasi."
+  title="FAQ — Jasa Pembuatan Website ArqenStudio"
+  description="Jawaban atas pertanyaan yang sering diajukan mengenai responsivitas mobile, kepemilikan domain/hosting/kode, estimasi pengerjaan, dan kustomisasi website di ArqenStudio."
+  structuredData={faqSchema}
 >
   <PageHeader
     breadcrumb="FAQ"

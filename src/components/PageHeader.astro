@@ -1,4 +1,6 @@
 ---
+import { SITE, normalizePath } from '../lib/site';
+
 interface Props {
   eyebrow: string;
   title: string;
@@ -7,7 +9,31 @@ interface Props {
 }
 
 const { eyebrow, title, description, breadcrumb } = Astro.props;
+const baseUrl = SITE.url.replace(/\/+$/, '');
+const currentPath = normalizePath(Astro.url.pathname);
+const currentUrl = currentPath === '/' ? `${baseUrl}/` : `${baseUrl}${currentPath}`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Beranda',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: breadcrumb,
+      item: currentUrl,
+    },
+  ],
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
 <section class="bg-dot-matrix relative overflow-x-clip border-b border-line py-12 sm:py-16">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

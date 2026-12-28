@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
-import { SITE } from '../lib/site';
+import { SITE, normalizePath } from '../lib/site';
 import SplashScreen from '../components/SplashScreen.astro';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer.astro';
@@ -11,15 +11,61 @@ interface Props {
   title?: string;
   description?: string;
   minimal?: boolean;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = 'ArqenStudio — Jasa Pembuatan Website Modern & Interaktif',
   description = 'ArqenStudio merancang dan membangun website modern, responsif, dan interaktif untuk landing page, company profile, hingga aplikasi web custom.',
   minimal = false,
+  noindex = false,
+  structuredData,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const normalizedPath = normalizePath(currentPath);
+const baseUrl = SITE.url.replace(/\/+$/, '');
+const canonicalUrl = normalizedPath === '/' ? `${baseUrl}/` : `${baseUrl}${normalizedPath}`;
+const ogImageUrl = `${baseUrl}/og-image.svg`;
+
+const baseSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: 'Arqen Studio',
+    url: `${baseUrl}/`,
+    inLanguage: 'id-ID',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: SITE.name,
+    url: `${baseUrl}/`,
+    logo: `${baseUrl}/favicon.svg`,
+    image: ogImageUrl,
+    description:
+      'Jasa perancangan dan pembuatan website modern, responsif, dan interaktif untuk landing page, company profile, hingga aplikasi web custom.',
+    email: SITE.email,
+    telephone: `+${SITE.whatsappNumber}`,
+    sameAs: [SITE.instagramUrl],
+    areaServed: {
+      '@type': 'Country',
+      name: 'Indonesia',
+    },
+    serviceType: ['Pembuatan Landing Page', 'Pembuatan Company Profile', 'Pengembangan Web App & Dashboard'],
+    priceRange: 'Rp 1.500.000 - Custom',
+  },
+];
+
+const extraSchemas = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+
+const allSchemas = [...baseSchemas, ...extraSchemas];
 ---
 
 <!doctype html>
@@ -32,10 +78,40 @@ const currentPath = Astro.url.pathname;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ArqenStudio — Jasa Pembuatan Website Modern & Interaktif" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="theme-color" content="#2563EB" />
+
+    <!-- Structured Data (JSON-LD) -->
+    {
+      allSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
 
     <!-- Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Teknis) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

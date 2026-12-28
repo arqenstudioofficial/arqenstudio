@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#0F172A" fill-opacity="0.08" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="630" fill="#F6F7F9" />
+  <rect width="1200" height="630" fill="url(#dots)" />
+
+  <!-- Main Card -->
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+
+  <!-- Brand Icon + Wordmark -->
+  <rect x="120" y="128" width="60" height="60" rx="14" fill="#0F172A" />
+  <path
+    d="M134 173L150 142L166 173H156.5L150 159.5L143.5 173H134Z"
+    stroke="#FFFFFF"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <circle cx="150" cy="171" r="3" fill="#2563EB" />
+
+  <text x="198" y="169" fill="#0F172A" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.8">
+    Arqen<tspan fill="#2563EB">Studio</tspan>
+  </text>
+
+  <!-- Headline -->
+  <text x="120" y="275" fill="#0F172A" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">
+    Jasa Pembuatan Website
+  </text>
+  <text x="120" y="340" fill="#2563EB" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">
+    Modern &amp; Interaktif
+  </text>
+
+  <!-- Subtitle -->
+  <text x="120" y="405" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="500">
+    Landing Page • Company Profile • Web App Custom
+  </text>
+
+  <!-- Domain Pill -->
+  <rect x="120" y="452" width="268" height="48" rx="24" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+  <text x="152" y="483" fill="#1D4ED8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="600">
+    arqenstudio.web.id
+  </text>
+
+  <!-- Minimal UI Accent on Right -->
+  <rect x="810" y="150" width="266" height="330" rx="20" fill="#0F172A" />
+  <rect x="824" y="176" width="238" height="290" rx="12" fill="#FFFFFF" />
+  <rect x="824" y="176" width="238" height="32" rx="12" fill="#F1F5F9" />
+  <circle cx="842" cy="192" r="4" fill="#FB7185" />
+  <circle cx="856" cy="192" r="4" fill="#FBBF24" />
+  <circle cx="870" cy="192" r="4" fill="#34D399" />
+
+  <rect x="842" y="226" width="110" height="12" rx="6" fill="#2563EB" />
+  <rect x="842" y="250" width="198" height="18" rx="6" fill="#0F172A" />
+  <rect x="842" y="278" width="160" height="12" rx="6" fill="#CBD5E1" />
+  <rect x="842" y="312" width="94" height="68" rx="10" fill="#EFF6FF" stroke="#BFDBFE" />
+  <rect x="948" y="312" width="94" height="68" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+  <rect x="842" y="396" width="200" height="48" rx="10" fill="#2563EB" />
+</svg>
